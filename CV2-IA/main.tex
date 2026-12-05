@@ -1,0 +1,89 @@
+%-------------------------------------------------------------
+% CV Fernando Ramírez — Ingeniero de IA & Fullstack
+% Tema tecnológico: grafito profundo + azul eléctrico/cyan.
+% Compacto: cabecera 2.6cm, secciones con chips y timeline.
+%-------------------------------------------------------------
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=1.0cm, top=1.0cm, bottom=0.7cm, a4paper]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{img/}}
+
+%---------------- Paleta tech: grafito + azul eléctrico + cyan
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{accentdark}{HTML}{0B1220}
+\definecolor{cyan}{HTML}{22D3EE}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{inklight}{HTML}{64748B}
+\definecolor{chipbg}{HTML}{EFF6FF}
+\definecolor{cardbg}{HTML}{F8FAFC}
+
+\color{ink}
+\linespread{0.92}
+\pagestyle{empty}
+\setlist{nosep, leftmargin=1.0em, itemsep=1.5pt}
+\urlstyle{same}
+
+%---------------- Comandos
+\newcommand{\cvsection}[1]{%
+  \vspace{0.45em}%
+  {\setlength{\fboxsep}{0pt}%
+  \colorbox{accent}{\makebox[3.2pt]{\rule{0pt}{2.4pt}}}\hspace{0.45em}%
+  {\color{accentdark}\bfseries\large #1}}\\[-0.75em]%
+  {\color{accent!25}\rule{\linewidth}{0.6pt}}\\[0.2em]%
+}
+
+\newcommand{\cventry}[4]{%
+  {\color{cyan}$\blacktriangleright$\hspace{0.4em}{\color{ink}\textbf{#2}}\hfill{\color{inklight}\small #1}}\\[0.08em]
+  {\color{accent}\textbf{#3}\hfill{\color{inklight}\small #4}}\\[0.1em]
+}
+
+\newcommand{\chip}[1]{%
+  \tikz[baseline=-0.7ex]{\node[rounded corners=3pt, inner xsep=4pt, inner ysep=2.2pt,
+    fill=chipbg, draw=accent!35, line width=0.4pt, text=accentdark,
+    font=\footnotesize\bfseries]{#1};}\hspace{1.2pt}%
+}
+
+\newcommand{\darkchip}[1]{%
+  \tikz[baseline=-0.7ex]{\node[rounded corners=3pt, inner xsep=4pt, inner ysep=2.2pt,
+    fill=ink!18, draw=cyan!45, line width=0.4pt, text=white,
+    font=\footnotesize\bfseries]{#1};}\hspace{1.2pt}%
+}
+
+\newcommand{\skillbar}[3]{%
+  {\footnotesize\bfseries #1}\hspace{0.35em}%
+  {\color{ink!12}\rule{#3}{2.6pt}}%
+  \hspace{-#3}\makebox[0pt][l]{\color{accent}\rule{#2}{2.6pt}}%
+  \\[0.28em]%
+}
+
+\begin{document}
+
+%============================ CABECERA
+\input{src/secciones/00-cabecera}
+
+\vspace{0.25em}
+
+%============================ CUERPO A DOS COLUMNAS
+\noindent\small
+\begin{minipage}[t]{0.66\textwidth}
+  \input{src/secciones/01-perfil}
+  \input{src/secciones/02-experiencia}
+  \input{src/secciones/03-educacion}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \input{src/secciones/04-columna-derecha}
+\end{minipage}
+
+\end{document}
